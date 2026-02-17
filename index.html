@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session</title>
+    <style>
+        .product-card {
+            border: 2px solid red;
+            padding: 25px;
+            margin: 5px;
+        }
+        .Products{
+            display:flex;
+            gap: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <P id="count">
+            0
+        </P>
+        <button id="btn">
+            Click Me
+        </button>
+    </div>
+
+    <!-- Card-1 -->
+    <section class="Products">
+        <div class="product-card">
+            <img src="#" alt="Watch">
+            <h1 class="heading">Smart Watch</h1>
+            <p class="description">Electronics</p>
+            <div class="footer">
+                <span class="price">2500</span>
+                <button class="wishlist-btn">❤️</button>
+            </div>
+            <button class="cart-btn">Ad to cart</button>
+        </div>
+        <!-- Card-2 -->
+
+        <div class="product-card">
+            <img src="#" alt="Watch">
+            <h1 class="heading">Smart Watch</h1>
+            <p class="description">Electronics</p>
+            <div class="footer">
+                <span class="price">2500</span>
+                <button class="wishlist-btn">❤️</button>
+            </div>
+            <button class="cart-btn">Ad to cart</button>
+        </div>
+        <!-- Card-3 -->
+
+        <div class="product-card">
+            <img src="#" alt="Watch">
+            <h1 class="heading">Smart Watch</h1>
+            <p class="description">Electronics</p>
+            <div class="footer">
+                <span class="price">2500</span>
+                <button class="wishlist-btn">❤️</button>
+            </div>
+            <button class="cart-btn">Ad to cart</button>
+        </div>
+        
+        </section>
+        <div>
+        <button id="wishCount">0</button></div>
+
+        <script>
+            let btn = document.getElementById("btn");
+            let countText = document.getElementById("count");
+
+            btn.addEventListener("click", function () {
+                let currentCount = parseInt(countText.innerText)
+                currentCount++;
+                countText.innerText = currentCount;
+            })
+            // wishlist count
+            let wishlistBtn = document.querySelectorAll(".wishlist-btn");
+            let wishCountBtn= document.getElementById("wishCount");
+
+            wishlistBtn.forEach(function(btn)
+            {
+                btn.addEventListener("click", function(){
+                  let currentWishCount = parseInt(wishCountBtn.innerText);
+                  currentWishCount+=1;
+                 wishCountBtn.innerText = currentWishCount
+
+                });
+            }
+            )
+        </script>
+</body>
+
+</html>
