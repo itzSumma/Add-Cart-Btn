@@ -11,8 +11,9 @@
             padding: 25px;
             margin: 5px;
         }
-        .Products{
-            display:flex;
+
+        .Products {
+            display: flex;
             gap: 5px;
         }
     </style>
@@ -64,35 +65,120 @@
             </div>
             <button class="cart-btn">Ad to cart</button>
         </div>
-        
-        </section>
-        <div>
-        <button id="wishCount">0</button></div>
 
-        <script>
-            let btn = document.getElementById("btn");
-            let countText = document.getElementById("count");
+    </section>
+    <div>
+        <button id="wishCount">0</button>
+    </div>
+    <div id="cartItems">
+        <p id="cartCount">0</p>
+        <p id="totalPrice">0</p>
 
-            btn.addEventListener("click", function () {
-                let currentCount = parseInt(countText.innerText)
-                currentCount++;
-                countText.innerText = currentCount;
-            })
-            // wishlist count
-            let wishlistBtn = document.querySelectorAll(".wishlist-btn");
-            let wishCountBtn= document.getElementById("wishCount");
+    </div>
 
-            wishlistBtn.forEach(function(btn)
-            {
-                btn.addEventListener("click", function(){
-                  let currentWishCount = parseInt(wishCountBtn.innerText);
-                  currentWishCount+=1;
-                 wishCountBtn.innerText = currentWishCount
+    <script>
 
-                });
-            }
-            )
-        </script>
+    // Simple Counter
+    let btn = document.getElementById("btn");
+    let countText = document.getElementById("count");
+
+    btn.addEventListener("click", function () {
+        let currentCount = parseInt(countText.innerText);
+        currentCount++;
+        countText.innerText = currentCount;
+    });
+
+
+    // Wishlist Count
+    let wishlistBtn = document.querySelectorAll(".wishlist-btn");
+    let wishCountBtn = document.getElementById("wishCount");
+
+    wishlistBtn.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            let currentWishCount = parseInt(wishCountBtn.innerText);
+            currentWishCount++;
+            wishCountBtn.innerText = currentWishCount;
+        });
+    });
+
+
+    // Cart System
+    let addButtons = document.querySelectorAll(".cart-btn");
+    let cart = [];
+
+    addButtons.forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+
+            let card = e.target.closest(".product-card");
+
+            let productName = card.querySelector(".heading").innerText;
+            let price = parseInt(card.querySelector(".price").innerText);
+            let description = card.querySelector(".description").innerText;
+
+            let product = {
+                name: productName,
+                price: price,
+                description: description,
+                quantity: 1
+            };
+
+            addToCart(product);
+        });
+    });
+
+
+    function addToCart(product) {
+
+        let existingItem = cart.find(item => item.name === product.name);
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push(product);
+        }
+
+        updateCart();
+    }
+
+
+    function updateCart() {
+
+        let cartItemsDiv = document.getElementById("cartItems");
+        let cartCount = document.getElementById("cartCount");
+        let totalPrice = document.getElementById("totalPrice");
+
+        cartItemsDiv.innerHTML = "";
+
+        let total = 0;
+        let totalItems = 0;
+
+        cart.forEach(function (item) {
+
+            total += item.price * item.quantity;
+            totalItems += item.quantity;
+
+            let div = document.createElement("div");
+
+            div.innerHTML = `
+                ${item.name} (x ${item.quantity}) - ${item.price * item.quantity}
+                <button onclick="removeItem('${item.name}')">Remove</button>
+            `;
+
+            cartItemsDiv.appendChild(div);
+        });
+
+        cartCount.innerText = totalItems;
+        totalPrice.innerText = total;
+    }
+
+
+    function removeItem(name) {
+        cart = cart.filter(item => item.name !== name);
+        updateCart();
+    }
+
+</script>
+
 </body>
 
 </html>
